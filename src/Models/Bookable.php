@@ -107,7 +107,8 @@ abstract class Bookable extends Model implements Sortable
         $this->mergeRules([
             'slug' => 'required|alpha_dash|max:150',
             'name' => 'required|string|strip_tags|max:150',
-            'description' => 'nullable|string|max:32768',
+            // @TODO: consider a more robust solution like HTML Purifier for the description field
+            'description' => 'nullable|string|strip_tags|max:32768',
             'is_active' => 'sometimes|boolean',
             'base_cost' => 'required|numeric',
             'unit_cost' => 'required|numeric',
