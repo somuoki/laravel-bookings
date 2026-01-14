@@ -163,6 +163,11 @@ abstract class BookableBooking extends Model
                 $totalPrice = $bookable->base_cost + ($bookable->unit_cost * $totalUnits * $quantity);
                 break;
             default:
+                // Whitelist valid units to prevent arbitrary method calls.
+                if (! in_array($bookable->unit, ['minute', 'hour', 'day', 'month'], true)) {
+                    throw new \InvalidArgumentException('Invalid booking unit specified.');
+                }
+
                 $method = 'add'.ucfirst($bookable->unit);
 
                 for ($date = clone $startsAt; $date < ($endsAt ?? (clone $date)->add(new \DateInterval('P1D'))); $date->{$method}()) {

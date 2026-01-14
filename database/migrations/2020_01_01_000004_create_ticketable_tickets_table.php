@@ -16,7 +16,7 @@ class CreateTicketableTicketsTable extends Migration
      */
     public function up()
     {
-        Schema::create(Config::get('somuoki.bookings.tables.ticketable_tickets'), function (Blueprint $table) {
+        Schema::create(config('somuoki.bookings.tables.ticketable_tickets'), function (Blueprint $table) {
             // Columns
             $table->increments('id');
             $table->morphs('ticketable');

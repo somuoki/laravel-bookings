@@ -16,7 +16,7 @@ class CreateBookableAvailabilitiesTable extends Migration
      */
     public function up(): void
     {
-        Schema::create(Config::get('somuoki.bookings.tables.bookable_availabilities'), function (Blueprint $table) {
+        Schema::create(config('somuoki.bookings.tables.bookable_availabilities'), function (Blueprint $table) {
             // Columns
             $table->increments('id');
             $table->morphs('bookable');
